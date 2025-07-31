@@ -42,7 +42,7 @@ module.exports = function (app) {
         return res.status(400).json({ status: false, error: 'link is required' });
       }
 
-      const { result } = await Tiktok(link);
+      const result = await Tiktok(link);
 
       res.status(200).json({
         status: true,
