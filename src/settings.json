@@ -48,7 +48,7 @@
           "name": "botika",
           "desc": "Talk with botika",
           "path": "/ai/botika?text="
-        },
+        }
       ]
     },
     {
