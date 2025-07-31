@@ -51,6 +51,16 @@
         }
       ]
     },
+    { 
+      "name": "Downloader",
+      "items": [
+        {
+          "name": "Tiktok",
+          "desc": "Download video tiktok",
+          "path": "/down/tiktok?link="
+        }
+      ]
+    },
     {
       "name": "Random",
       "items": [
