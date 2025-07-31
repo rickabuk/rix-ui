@@ -44,6 +44,10 @@
           "path": "/ai/hydromind?text=&model=",
           "innerDesc": "See the list of supported AI models here: https://mind.hydrooo.web.id"
         }
+        { "name": "botika",
+          "desc": "Talk with botika",
+          "path": "/ai/botika?text="
+        }
       ]
     },
     {
