@@ -1,6 +1,6 @@
 {
-  "name": "Rynn Api's",
-  "version": "Rynn UI",
+  "name": "Rix Api's",
+  "version": "Rix UI",
   "description": "Simple and Easy-to-Use API Documentation",
   "header": {
     "status": "Online!",
@@ -14,16 +14,19 @@
     }
   },
   "apiSettings": {
-    "creator": "Rynn"
+    "creator": "rix"
   },
   "links": [
     {
       "name": "Source Code",
       "url": "https://github.com/rynxzyy/Rynn-UI"
     },
+    { "name": "instagram",
+      "url": "https://Instagram.com/raydenpaii"
+    },
     {
       "name": "Contact Me",
-      "url": "https://wa.me/6285173370004"
+      "url": "https://wa.me/6283199346086"
     }
   ],
   "categories": [
