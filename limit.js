@@ -32,12 +32,15 @@ async function count(id, add) {
 module.exports = function (app) {
   const handle = add => async (req, res, next) => {
     const key = req.query.apikey || req.get('x-api-key');
-    if (key && !keys.has(key)) return res.status(401).json({ status: false, error: 'API key tidak valid' });
-    const plan = key ? keys.get(key) : 'free';
+    let saved = key && keys.get(key);
+    try { if (key && !saved && URL_ && TOKEN) [saved] = await redis([['GET', 'key:' + key]]); }
+    catch { return res.status(503).json({ status: false, error: 'Database tidak bisa diakses' }); }
+    if (key && !saved) return res.status(401).json({ status: false, error: 'API key tidak valid' });
+    const plan = saved || 'free';
     const limit = LIMITS[plan];
     const day = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); // reset 00.00 WIB
     try {
-      const used = await count(`limit:${day}:${key || req.ip}`, add);
+      const used = await count(`limit:${day}:${plan === 'free' ? req.ip : key}`, add);
       res.set({ 'X-RateLimit-Limit': limit, 'X-RateLimit-Remaining': Math.max(limit - used, 0) });
       if (!add) return res.json({ status: true, plan, limit, used: Math.min(used, limit), remaining: Math.max(limit - used, 0) });
       if (used > limit) return res.status(429).json({ status: false, error: `Limit harian ${plan} (${limit}) sudah habis` });
@@ -50,3 +53,6 @@ module.exports = function (app) {
   app.get('/apikey/check', handle(false));
   app.use(['/ai', '/down', '/random', '/search'], handle(true));
 };
+
+module.exports.redis = redis;
+module.exports.LIMITS = LIMITS;
