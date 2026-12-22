@@ -14,7 +14,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cors());
 app.use('/', express.static(path.join(__dirname, 'api-page')));
-app.use('/src', express.static(path.join(__dirname, 'src')));
+['settings.json', 'icon.png'].forEach(f =>
+    app.get('/src/' + f, (req, res) => res.sendFile(path.join(__dirname, 'src', f))));
 
 const settingsPath = path.join(__dirname, './src/settings.json');
 const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
@@ -34,6 +35,8 @@ app.use((req, res, next) => {
     };
     next();
 });
+
+require('./limit')(app);
 
 // Api Route
 let totalRoutes = 0;
