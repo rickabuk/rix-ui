@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin</title>
+<style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;background:light-dark(#fff,#000);color:light-dark(#000,#fff);max-width:360px;margin:auto;padding:32px 20px}
+input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin-top:10px;border:1px solid gray;border-radius:8px;background:transparent;color:inherit}
+button{cursor:pointer;background:light-dark(#000,#fff);color:light-dark(#fff,#000)}a{color:inherit}pre{white-space:pre-wrap;word-break:break-all}</style></head>
+<body><a href="/">← Kembali</a><h1>Admin</h1><input id="a" type="password" placeholder="Password admin"><input id="u" placeholder="Username" autocomplete="username"><select id="plan"><option>reguler</option><option>vip</option><option>free</option></select><button id="go">Ubah paket</button><pre id="out" role="status"></pre>
+<script>
+const $ = id => document.getElementById(id);
+async function send(url, data, headers = {}) {
+  $('out').textContent = 'Memproses…';
+  try {
+    const d = await (await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(data) })).json();
+    $('out').textContent = d.status ? `Paket: ${d.plan} (${d.limit}/hari)\nAPI key: ${d.key}` : d.error;
+  } catch { $('out').textContent = 'Gagal terhubung ke server.'; }
+}
+$('go').onclick = () => send('/admin/paket', { username: $('u').value.trim(), plan: $('plan').value }, { 'x-admin-password': $('a').value });
+</script></body></html>
