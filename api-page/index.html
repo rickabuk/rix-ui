@@ -1,72 +1,217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/src/icon.png" type="image/png">
-    <title id="page"></title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"/>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rix API</title>
+<link rel="icon" href="/src/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--tx:#000;--mu:#5c5c5c;--ln:#e2e2e2;--ac:#000;--code:#0a0a0a;color-scheme:light}
+[data-theme=dark]{--bg:#000;--card:#0e0e0e;--tx:#fff;--mu:#a3a3a3;--ln:#2a2a2a;--ac:#fff;--code:#111;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 'Space Grotesk',system-ui,sans-serif}
+a{color:var(--ac);text-decoration:none}
+header{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--ln);display:flex;gap:16px;align-items:center;padding:12px 20px}
+header b{font-size:20px;margin-right:auto}
+button{font:inherit;cursor:pointer;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 14px}
+button.main{background:var(--ac);border-color:var(--ac);color:var(--card);font-weight:700}
+main{max-width:1000px;margin:auto;padding:0 20px 60px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:56px 0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin-bottom:16px}
+p{color:var(--mu)}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.term{background:var(--code);color:#e4e6ff;border-radius:14px;padding:12px;min-width:0}
+.term button{background:none;color:#aeb2dd;border-color:#353a6b;font-size:13px;margin-right:6px}
+.term button.on{color:#fff;border-color:#8d88ff}
+pre{font:13px/1.6 'JetBrains Mono',monospace;overflow:auto;padding:12px;max-height:360px}
+input{font:inherit;width:100%;padding:10px 14px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx)}
+h2{margin:32px 0 10px;font-size:20px}
+details{background:var(--card);border:1px solid var(--ln);border-radius:10px;margin-bottom:8px}
+summary{cursor:pointer;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+summary code{font-family:'JetBrains Mono',monospace;font-size:14px}
+summary span{color:var(--mu);font-size:14px;margin-left:auto}
+.get{color:var(--ac);font-weight:700;font-size:13px}
+.body{border-top:1px solid var(--ln);padding:16px;display:grid;gap:10px;min-width:0}
+.res{background:var(--code);color:#e4e6ff;border-radius:10px;white-space:pre-wrap;word-break:break-word}
+.body img{max-width:100%;border-radius:10px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding:32px 0}}
+
+body{background:radial-gradient(700px 420px at 85% 0,#8d5cff38,transparent),radial-gradient(600px 400px at 0 25%,#19c3d52e,transparent),var(--bg);min-height:100vh}
+header{background:color-mix(in srgb,var(--card) 75%,transparent);backdrop-filter:blur(12px)}
+h1{font-size:clamp(46px,9vw,80px);letter-spacing:-.03em;background:linear-gradient(100deg,var(--ac),#c04bd8 55%,#0fa8bd);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.cta{display:inline-block;margin-top:20px;background:linear-gradient(100deg,#4b45e0,#a238c4);color:#fff;font-weight:700;padding:12px 24px;border-radius:12px;box-shadow:0 8px 28px #6b45e066}
+.term{border:1px solid #8d88ff66;box-shadow:0 24px 60px #4b45e055}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+.card{display:block;background:var(--card);border:1px solid var(--ln);border-top:4px solid var(--c);border-radius:14px;padding:18px;color:var(--tx)}
+a.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #4b45e033}
+.card b{display:block;font-size:19px;line-height:1.3;margin-bottom:4px}
+.card small{color:var(--mu)}
+h2{scroll-margin-top:70px;font-size:24px}
+details{border-radius:14px}
+details[open]{border-color:var(--ac);box-shadow:0 10px 32px #4b45e033}
+.get{background:var(--ac);color:var(--card);border-radius:6px;padding:2px 8px}
+#menu{position:fixed;inset:0 auto 0 0;width:260px;background:var(--card);border-right:1px solid var(--ln);z-index:5;padding:20px;overflow:auto;transform:translateX(-100%);visibility:hidden;transition:.25s}
+#menu.open{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0007}
+#menu a{display:block;padding:10px 0;border-bottom:1px solid var(--ln)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{background:var(--bg)}
+h1{background:none;color:var(--tx)}
+.cta{background:var(--tx);color:var(--bg);box-shadow:none}
+.term{border:1px solid #444;box-shadow:none}
+.term button.on{border-color:#fff}
+.card{--c:var(--tx)!important}
+a.card:hover,details[open]{box-shadow:none}
+#menu{display:flex;flex-direction:column;gap:2px;padding:16px;width:270px}
+#menu .top{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin-bottom:10px}
+#menu .status{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+#menu a{border:0;border-radius:8px;padding:8px 12px;color:var(--tx)}
+#menu a:hover,#menu a.on{background:var(--tx);color:var(--bg)}
+#menu h3{font-size:13px;color:var(--mu);font-weight:500;margin:14px 12px 4px}
+#cats,#ext{display:grid;gap:2px}
+@media(min-width:900px){
+#menu{transform:none;visibility:visible;box-shadow:none!important}
+body{padding-left:270px}
+#open,#close{display:none}
+.hero{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </head>
 <body>
-    <div id="loadingScreen">
-        <div class="spinner-wrapper">
-            <div class="spinner-border text-dark mb-2" role="status">
-                <span class="visually-hidden">Loading...</span>
-            </div>
-            <p>Waitt...</p>
-        </div>
+<nav id="menu" aria-label="Menu">
+  <div class="top"><b id="side">Rix API</b><button id="close" aria-label="Tutup menu">✕</button></div>
+  <div class="status">● <span id="status">Memeriksa…</span></div>
+  <a href="#top" class="on">Dashboard</a>
+  <h3>Halaman</h3><a href="#docs">Dokumentasi</a>
+  <h3>Kategori</h3><div id="cats"></div>
+  <h3>Tautan</h3><div id="ext"></div>
+</nav>
+<header id="top"><button id="open" aria-label="Buka menu">☰</button><b id="brand">Rix API</b><a href="#docs">Endpoint</a><button id="theme">Tema</button></header>
+<main>
+  <section class="hero">
+    <div>
+      <h1 id="title">Rix API</h1>
+      <p id="desc"></p>
+      <p><span id="count">0</span> endpoint siap dicoba langsung dari browser.</p>
+      <a class="cta" href="#docs">Jelajahi endpoint</a>
+      <div class="links" id="links"></div>
     </div>
-    <nav class="navbar navbar-expand-lg navbar-light">
-        <div class="container">
-            <a class="navbar-brand" style="display: flex; align-items: center;">
-                <span id="header" class="me-2"></span>
-                <div id="versionHeader" style="background-color: #333; color: white; padding: 4px 12px; font-size: 12px; border-radius: 100px;"></div>
-            </a>
-        </div>
-    </nav>
-    <div class="container">
-        <img id="dynamicImage" class="banner mb-4" style="border-radius: 8px;" src="">
-        <div id="nameContainer" style="display: flex; align-items: center;">
-            <h1 id="name" style="font-size: 32px; margin-right: 10px;"></h1>
-            <div id="version" style="background-color: #333; color: white; padding: 5px 12px; font-size: 12px; border-radius: 100px;"></div>
-        </div>
-        <p id="description" class="lead mb-3"></p>
-        <div id="apiLinks" class="mb-5"></div>
-        <input type="text" id="searchInput" class="form-control mb-5" placeholder="Search API...">
-        <div class="tab-content" id="apiContent"></div>
+    <div class="term">
+      <button data-l="curl" class="on">cURL</button><button data-l="node">Node.js</button><button data-l="py">Python</button>
+      <pre id="sample"></pre>
     </div>
-    <div class="modal fade" id="apiResponseModal" tabindex="-1" aria-labelledby="apiResponseModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" id="modalDialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div>
-                        <h5 class="modal-title" id="apiResponseModalLabel"></h5>
-                        <p class="modal-desc text-muted mb-0" id="apiResponseModalDesc" style="font-size: 14px;"></p>
-                    </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <pre id="apiEndpoint" style="background-color: #f8f9fa; padding: 10px; border-radius: 5px;"></pre>
-                    <div id="apiQueryInputContainer"></div>
-                    <div id="apiResponseLoading" class="d-none d-flex justify-content-center align-items-center" style="height: 100px;">
-                        <div class="spinner-border custom-spinner" role="status">
-                            <span class="visually-hidden">Loading...</span>
-                        </div>
-                    </div>
-                    <pre id="apiResponseContent" class="d-none mt-2" style="background-color: #f8f9fa; padding: 10px; border-radius: 5px;"></pre>
-                </div>
-                <div class="modal-footer">
-                    <button id="submitQueryBtn" class="btn btn-dark">Submit</button>
-                </div>
-            </div>
-        </div>
-    </div>
+  </section>
+  <div class="cards" id="catcards"></div>
+  <section id="docs">
+    <input id="search" type="search" placeholder="Cari endpoint" aria-label="Cari endpoint">
+    <div id="list"><p>Memuat endpoint…</p></div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const root = document.documentElement;
+try { root.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
+$('#theme').onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.theme = root.dataset.theme; } catch {}
+};
 
-    <!-- Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="/script.js"></script>
+let example = '/search/youtube?q=lofi';
+function sample(lang) {
+  const u = location.origin + example;
+  $('#sample').textContent = {
+    curl: `curl "${u}"`,
+    node: `const res = await fetch("${u}");\nconst data = await res.json();\nconsole.log(data);`,
+    py: `import requests\n\nres = requests.get("${u}")\nprint(res.json())`
+  }[lang];
+  document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+}
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => sample(b.dataset.l));
+sample('curl');
+
+function endpoint(item) {
+  const [path, query = ''] = item.path.split('?');
+  const names = [...new URLSearchParams(query).keys()];
+  const inputs = names.map(n => el('input', { name: n, placeholder: n, required: true, ariaLabel: n }));
+  const out = el('div');
+  const btn = el('button', { className: 'main', textContent: 'Coba' });
+  const form = el('form', { className: 'body' });
+  if (item.innerDesc) form.append(el('p', { textContent: item.innerDesc }));
+  form.append(...inputs, btn, out);
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const params = new URLSearchParams(new FormData(form)).toString();
+    const url = path + (params ? '?' + params : '');
+    btn.disabled = true;
+    out.replaceChildren(el('p', { textContent: 'Memuat…' }));
+    try {
+      const start = performance.now();
+      const res = await fetch(url);
+      const type = res.headers.get('content-type') || '';
+      const info = el('p', { textContent: `Status ${res.status}, ${Math.round(performance.now() - start)} ms` });
+      const link = el('a', { href: url, target: '_blank', textContent: location.origin + url });
+      let body;
+      if (type.startsWith('image/')) body = el('img', { src: URL.createObjectURL(await res.blob()), alt: 'Hasil gambar' });
+      else {
+        let text = await res.text();
+        try { text = JSON.stringify(JSON.parse(text), null, 2); } catch {}
+        body = el('pre', { className: 'res', textContent: text });
+      }
+      out.replaceChildren(info, link, body);
+    } catch (err) {
+      out.replaceChildren(el('p', { textContent: 'Permintaan gagal: ' + err.message }));
+    }
+    btn.disabled = false;
+  };
+  const d = el('details', {},
+    el('summary', {},
+      el('b', { className: 'get', textContent: 'GET' }),
+      el('code', { textContent: path }),
+      el('span', { textContent: item.desc })),
+    form);
+  d.dataset.q = `${item.name} ${item.desc} ${path}`.toLowerCase();
+  return d;
+}
+
+fetch('/src/settings.json').then(r => r.json()).then(s => {
+  document.title = s.name;
+  $('#side').textContent = s.name;
+  $('#status').textContent = s.header?.status || 'Online';
+  (s.links || []).forEach(l => $('#ext').append(el('a', { href: l.url, textContent: l.name, target: '_blank', rel: 'noopener' })));
+  $('#brand').textContent = $('#title').textContent = s.name;
+  $('#desc').textContent = s.description;
+  (s.links || []).forEach(l => $('#links').append(el('a', { href: l.url, textContent: l.name, target: '_blank', rel: 'noopener' })));
+  $('#list').replaceChildren(...s.categories.map(c => el('div', {}, el('h2', { textContent: c.name, id: 'cat' + s.categories.indexOf(c) }), ...c.items.map(endpoint))));
+  const colors = ['#6d5cf0', '#c04bd8', '#0fa8bd', '#e58a1f'];
+  s.categories.forEach((c, i) => {
+    $('#cats').append(el('a', { href: '#cat' + i, textContent: c.name }));
+    const card = el('a', { href: '#cat' + i, className: 'card' },
+      el('b', { textContent: c.name }),
+      el('small', { textContent: `${c.items.length} endpoint: ${c.items.map(x => x.name).join(', ')}` }));
+    card.style.setProperty('--c', colors[i % colors.length]);
+    $('#catcards').append(card);
+  });
+  $('#count').textContent = s.categories.reduce((n, c) => n + c.items.length, 0);
+}).catch(() => $('#list').textContent = 'Daftar endpoint gagal dimuat. Periksa src/settings.json.');
+
+const menu = $('#menu');
+$('#open').onclick = () => menu.classList.add('open');
+menu.onclick = e => {
+  const a = e.target.closest('a:not([target])');
+  if (a) { menu.querySelectorAll('a').forEach(x => x.classList.remove('on')); a.classList.add('on'); } if (e.target.closest('a, #close') || e.target === menu) menu.classList.remove('open'); };
+addEventListener('keydown', e => { if (e.key === 'Escape') menu.classList.remove('open'); });
+
+$('#search').oninput = e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('#list > div').forEach(group => {
+    const items = [...group.querySelectorAll('details')];
+    items.forEach(d => d.hidden = !d.dataset.q.includes(q));
+    group.hidden = items.every(d => d.hidden);
+  });
+};
+</script>
 </body>
 </html>
