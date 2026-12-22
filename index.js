@@ -37,6 +37,7 @@ app.use((req, res, next) => {
 });
 
 require('./limit')(app);
+require('./akun')(app);
 
 // Api Route
 let totalRoutes = 0;
